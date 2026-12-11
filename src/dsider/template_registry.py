@@ -1,3 +1,5 @@
+from importlib.resources import files
+
 TEMPLATES = {
-    "base": "dsider.templates.base",
+    "base": str(files("dsider.templates").joinpath("copier", "base")),
 }
