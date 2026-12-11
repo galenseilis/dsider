@@ -19,6 +19,9 @@ dependencies = [
     "copier>=9.11.3",
 ]
 
+[project.scripts]
+dsider = "dsider.cli.main:main"
+
 [project.urls]
 Homepage = "https://github.com/galenseilis/dsider"
 Issues = "https://github.com/galenseilis/dsider/issues"
