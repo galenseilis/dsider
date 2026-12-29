@@ -1,4 +1,5 @@
 import argparse
+from importlib.metadata import PackageNotFoundError, version
 
 from dsider.cli.commands import list_templates, new, update
 
@@ -8,6 +9,11 @@ def main():
         # INFO:
         description="dsider: Data Science project scaffolding tool",
     )
+    try:
+        package_version = version("dsider")
+    except PackageNotFoundError:
+        package_version = "unknown"  # Running directly from the source tree.
+    parser.add_argument("--version", action="version", version=f"dsider {package_version}")
     subparsers = parser.add_subparsers(dest="command", required=True)
 
     # INFO: new command
